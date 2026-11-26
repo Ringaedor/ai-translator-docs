@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Translator for OpenCart - Documentation</title>
+<meta name="description" content="Documentation of AI Translator for OpenCart 4 and 3: add new languages and translate your store with DeepL, Azure, ChatGPT, Claude or Gemini.">
+<style>
+:root { --blue: #1e3a8a; --blue2: #2563eb; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc; --yellow: #fde68a; --green: #16a34a; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+a { color: var(--blue2); }
+header.hero { background: linear-gradient(135deg, #0f2a5c 0%, #1e3a8a 55%, #2563eb 100%); color: #fff; padding: 56px 24px 64px; }
+.hero .wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 14px; letter-spacing: -1px; }
+.hero h1 span { color: var(--yellow); }
+.hero p { font-size: 19px; color: #dbeafe; margin: 0 0 22px; }
+.hero img { width: 100%; border-radius: 12px; box-shadow: 0 25px 60px rgba(0,0,0,.4); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.btn.y { background: var(--yellow); color: var(--blue); }
+.btn.o { border: 2px solid rgba(255,255,255,.6); color: #fff; }
+.layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 230px 1fr; gap: 48px; padding: 40px 24px 80px; }
+nav.toc { position: sticky; top: 20px; align-self: start; font-size: 15px; }
+nav.toc b { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+nav.toc a { display: block; padding: 5px 0; color: var(--ink); text-decoration: none; border-left: 3px solid transparent; padding-left: 10px; }
+nav.toc a:hover { border-left-color: var(--blue2); color: var(--blue2); }
+main h2 { font-size: 28px; margin: 48px 0 12px; padding-top: 8px; letter-spacing: -.5px; }
+main h2:first-child { margin-top: 0; }
+main h3 { font-size: 19px; margin: 26px 0 8px; }
+main p, main li { color: #1e293b; }
+.shot { margin: 18px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+.shot img { display: block; width: 100%; }
+.shot figcaption { font-size: 14px; color: var(--muted); padding: 8px 12px; background: var(--soft); border-top: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 16px 0; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--soft); }
+.card b { display: block; font-size: 17px; }
+.card span { font-size: 14px; color: var(--muted); }
+.free { display: inline-block; font-size: 12px; font-weight: 800; color: var(--green); background: #dcfce7; padding: 1px 8px; border-radius: 999px; margin-left: 6px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; }
+th { background: var(--soft); }
+code { background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+.note { background: #eff6ff; border-left: 4px solid var(--blue2); padding: 12px 16px; border-radius: 8px; margin: 16px 0; }
+.warn { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 8px; margin: 16px 0; }
+ol li, ul li { margin: 4px 0; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 20px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+	.hero .wrap, .layout { grid-template-columns: 1fr; }
+	nav.toc { position: static; display: none; }
+	.hero h1 { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+	<div class="wrap">
+		<div>
+			<h1>AI Translator for OpenCart<br><span>Documentation</span></h1>
+			<p>Add complete new languages to your store and translate catalog, theme and extensions with DeepL, Microsoft Azure, ChatGPT, Claude or Gemini, using your own API key. OpenCart 4 and OpenCart 3.</p>
+			<div class="btns">
+				<a class="btn y" href="https://www.ringaedor.com/aitranslator_oc4/admin/">Live demo OpenCart 4</a>
+				<a class="btn o" href="https://www.ringaedor.com/aitranslator_oc3/admin/">Live demo OpenCart 3</a>
+			</div>
+			<p style="font-size:15px;margin-top:14px">Demo login: user <b>demo</b>, password <b>demo</b>. Your API key stays only in your browser and session.</p>
+		</div>
+		<img src="images/main-image.png" alt="AI Translator: a store translated into Italian and Arabic">
+	</div>
+</header>
+
+<div class="layout">
+	<nav class="toc">
+		<b>Contents</b>
+		<a href="#requirements">Requirements</a>
+		<a href="#install">Installation</a>
+		<a href="#keys">Get an API key</a>
+		<a href="#languages">Add a new language</a>
+		<a href="#translate">Translate the catalog</a>
+		<a href="#settings">Settings</a>
+		<a href="#glossary">Glossary</a>
+		<a href="#seo">SEO and hreflang</a>
+		<a href="#safety">Your content is safe</a>
+		<a href="#remove">Deactivate or delete</a>
+		<a href="#troubleshooting">Troubleshooting</a>
+		<a href="#changelog">Changelog</a>
+		<a href="#support">Support</a>
+	</nav>
+
+	<main>
+		<h2 id="requirements">Requirements</h2>
+		<ul>
+			<li>OpenCart 4.0.2.0 - 4.1.x with PHP 8.0 or later, or OpenCart 3.0.2.0 - 3.0.x with PHP 7.4 or later.</li>
+			<li>The PHP extensions cURL and GD (present on almost every hosting).</li>
+			<li>An API key from one translation provider (see <a href="#keys">Get an API key</a>).</li>
+			<li>To add new languages: write permission on <code>extension/ai_translator</code> (OpenCart 4), or on <code>catalog/language</code> and <code>admin/language</code> (OpenCart 3). The module checks it and tells you if it is missing.</li>
+			<li>Linux and Windows hosting are both supported.</li>
+		</ul>
+
+		<h2 id="install">Installation</h2>
+		<p>The download contains one package for each OpenCart version. Upload <b>only the file for your version</b> and do not unzip it.</p>
+		<h3>OpenCart 4</h3>
+		<ol>
+			<li>Admin &gt; <b>Extensions &gt; Installer</b> &gt; Upload <code>opencart-4.x/ai_translator.ocmod.zip</code>.</li>
+			<li>In the list below the upload button, click the green <b>Install</b> button next to AI Translator.</li>
+			<li>Admin &gt; <b>Extensions &gt; Extensions</b> &gt; Modules &gt; AI Translator &gt; <b>Install</b> (green +), then <b>Edit</b> (blue pencil).</li>
+		</ol>
+		<h3>OpenCart 3</h3>
+		<ol>
+			<li>Admin &gt; <b>Extensions &gt; Installer</b> &gt; Upload <code>opencart-3.x/ai_translator.ocmod.zip</code>.</li>
+			<li>Admin &gt; <b>Extensions &gt; Extensions</b> &gt; Modules &gt; AI Translator &gt; <b>Install</b> (green +), then <b>Edit</b> (blue pencil).</li>
+		</ol>
+		<p>AI Translator is also in the menu <b>Catalog &gt; AI Translator</b>. The <b>Guided tour</b> button walks you through every feature in two minutes.</p>
+
+		<h2 id="keys">Get an API key</h2>
+		<p>You use your own key: texts go straight from your server to the provider, never through us. Choose the provider in <b>Settings</b>, paste the key and press <b>Test connection</b>.</p>
+		<div class="cards">
+			<div class="card"><b>DeepL <span class="free">FREE PLAN</span></b><span>Recommended. 1 million characters included.</span></div>
+			<div class="card"><b>Microsoft Azure <span class="free">FREE TIER</span></b><span>2 million characters a month on the F0 tier.</span></div>
+			<div class="card"><b>OpenAI (ChatGPT)</b><span>Marketing-style texts, your tone of voice.</span></div>
+			<div class="card"><b>Anthropic Claude</b><span>Marketing-style texts, your tone of voice.</span></div>
+			<div class="card"><b>Google Gemini</b><span>Marketing-style texts, your tone of voice.</span></div>
+		</div>
+		<h3>DeepL (2 minutes)</h3>
+		<ol>
+			<li>Open <a href="https://www.deepl.com/pro-api">deepl.com/pro-api</a>, open the <b>API</b> tab and choose the free <b>Developer</b> plan.</li>
+			<li>Create the account.</li>
+			<li>Open <b>API Keys</b>, copy the key and paste it in <b>Settings &gt; DeepL API key</b>.</li>
+		</ol>
+		<p>The Developer plan includes 1 million characters: enough for about 15 store interfaces (about 60,000 characters each), or one interface plus 400 - 600 complete products. Older "DeepL API Free" keys keep 500,000 characters per month. The counter at the top of the module shows your usage.</p>
+		<h3>Microsoft Azure Translator</h3>
+		<ol>
+			<li>In the <a href="https://portal.azure.com/">Azure portal</a> create a <b>Translator</b> resource and choose the free <b>F0</b> pricing tier.</li>
+			<li>Open <b>Keys and Endpoint</b>, copy <b>Key 1</b> and the <b>Location/Region</b> (for example <code>westeurope</code>) into Settings.</li>
+		</ol>
+		<h3>OpenAI, Anthropic Claude, Google Gemini</h3>
+		<ul>
+			<li>OpenAI: <a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a></li>
+			<li>Anthropic Claude: <a href="https://console.anthropic.com/">console.anthropic.com</a></li>
+			<li>Google Gemini: <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></li>
+		</ul>
+		<p>With these providers you can write <b>instructions</b> (tone, formal or informal, audience) and choose the model.</p>
+		<figure class="shot"><img src="images/6-admin-settings.png" alt="Settings tab"><figcaption>Settings: provider, key, languages, automation and SEO.</figcaption></figure>
+
+		<h2 id="languages">Add a new language</h2>
+		<ol>
+			<li>Open the <b>Languages</b> tab, choose the language (33 available, right-to-left included) and click <b>Create and translate</b>.</li>
+			<li>AI Translator creates the language in OpenCart (flag, locale, date and number formats) and translates every interface text: buttons, cart, checkout, account, e-mails, your theme and all installed extensions. Tick "Also translate the admin panel" if you want the back office too.</li>
+			<li>At 100% the language is enabled. Then translate your catalog from the <b>Translate</b> tab.</li>
+		</ol>
+		<p><b>Complete texts</b> fills the gaps of any language, also the ones you installed yourself: a new theme or extension with English texts only, or new texts after an OpenCart update. Files written by people or other vendors are never modified: only missing files are created.</p>
+		<figure class="shot"><img src="images/5-admin-languages.png" alt="Languages tab"><figcaption>Languages: create a language with one click, complete the texts of themes and extensions.</figcaption></figure>
+
+		<h2 id="translate">Translate the catalog</h2>
+		<ol>
+			<li>In the <b>Translate</b> tab tick what to translate and the languages. Keep "Only what is missing or changed".</li>
+			<li>Click <b>Estimate cost</b> to see the characters and the approximate price.</li>
+			<li>Click <b>Start translation</b> and keep the page open until 100%. You can stop and restart at any time: you never pay twice for the same text.</li>
+		</ol>
+		<p>Translated content: products (name, description, tags, meta title, meta description, meta keywords), categories, information pages, attributes and groups, product attribute values, options and values, filters and groups, blog topics and articles (OpenCart 4). HTML is preserved.</p>
+		<p>With <b>Translate on save</b> enabled, products, categories, information pages and articles are translated automatically every time you save them.</p>
+		<figure class="shot"><img src="images/4-admin-translate.png" alt="Translate tab"><figcaption>Translate: what, into which languages, and how.</figcaption></figure>
+		<figure class="shot"><img src="images/2-store-it-product.png" alt="Product page translated into Italian"><figcaption>The result: a product page translated into Italian.</figcaption></figure>
+
+		<h2 id="settings">Settings</h2>
+		<table>
+			<tr><th>Setting</th><th>What it does</th></tr>
+			<tr><td>Status</td><td>Off: nothing is translated automatically and no hreflang tags are added. The Translate tab still works.</td></tr>
+			<tr><td>Provider, key, model</td><td>Which service translates and with which account.</td></tr>
+			<tr><td>Formality (DeepL)</td><td>Formal or informal form where the language has one.</td></tr>
+			<tr><td>Instructions (OpenAI, Claude, Gemini)</td><td>Tone, audience, words to prefer.</td></tr>
+			<tr><td>Translate from / into</td><td>The language your catalog is written in, and the default target languages.</td></tr>
+			<tr><td>Translate on save</td><td>Translates items when you save them.</td></tr>
+			<tr><td>Translated SEO URLs</td><td>Creates an SEO keyword in each language from the translated name.</td></tr>
+			<tr><td>hreflang tags</td><td>Adds alternate links for every language (OpenCart 4).</td></tr>
+			<tr><td>Batch size</td><td>Items per request. Lower it if your server stops long requests.</td></tr>
+		</table>
+
+		<h2 id="glossary">Glossary</h2>
+		<p>Terms that must never be translated (brand and model names: leave the language column empty) or that must always be translated in a given way. Matching ignores upper and lower case and finds whole words only.</p>
+		<figure class="shot"><img src="images/7-admin-glossary.png" alt="Glossary tab"><figcaption>Glossary: keep brand names, force your own wording.</figcaption></figure>
+
+		<h2 id="seo">SEO and hreflang</h2>
+		<ul>
+			<li>SEO keywords are created in every language from the translated name, unique per store, with the translated parent path for sub-categories (OpenCart 4): <code>/it-it/scarpe-da-corsa</code>, <code>/fr-fr/chaussures-de-course</code>.</li>
+			<li>SEO keywords you typed yourself are never changed.</li>
+			<li>On OpenCart 4, every public page gets <code>&lt;link rel="alternate" hreflang="..."&gt;</code> tags for each language, plus <code>x-default</code>, so Google shows each customer the right language.</li>
+		</ul>
+		<figure class="shot"><img src="images/3-store-ar-home.png" alt="Store in Arabic"><figcaption>Right-to-left languages: the store in Arabic.</figcaption></figure>
+
+		<h2 id="safety">Your content is safe</h2>
+		<ul>
+			<li>The source language is never modified.</li>
+			<li>A field is translated only if it is empty, still identical to the source text, or its source changed after a previous automatic translation.</li>
+			<li>If you edit a translation by hand, AI Translator notices it and never overwrites it (unless you choose "Translate everything again").</li>
+			<li>Placeholders in interface texts (<code>%s</code>, <code>{name}</code>) are protected; if a translation loses one, the English text is kept.</li>
+			<li>No core file is modified: the extension works only with OpenCart events.</li>
+		</ul>
+
+		<h2 id="remove">Deactivate or delete</h2>
+		<p><b>Deactivate</b>: Extensions &gt; Extensions &gt; Modules &gt; AI Translator &gt; <b>Uninstall</b> (red -). The automatic features stop; languages, translations and history stay, and installing the module again continues where you left off.</p>
+		<p><b>Delete</b> removes everything the extension created:</p>
+		<ul>
+			<li>OpenCart 4: first deactivate the module, then Extensions &gt; <b>Installer</b> &gt; <b>Uninstall</b> next to AI Translator.</li>
+			<li>OpenCart 3: Extensions &gt; <b>Installer</b> &gt; history &gt; <b>Uninstall</b> next to <code>ai_translator.ocmod.zip</code>.</li>
+		</ul>
+		<p>Deleting removes the languages created by AI Translator with all their content, the automatic translations written into your other languages (each field goes back to a copy of the source text, as when a language is added; texts you edited by hand stay), the SEO keywords it generated, every language file it wrote, its tables, settings, events and permissions.</p>
+		<div class="warn">A language created by the module that you set as the default language of the store is kept, so the store keeps working. Back up your database before deleting if you may want the translations again.</div>
+
+		<h2 id="troubleshooting">Troubleshooting</h2>
+		<table>
+			<tr><th>Message or problem</th><th>Solution</th></tr>
+			<tr><td>Invalid API key</td><td>Copy the key again, without spaces. DeepL free keys end with <code>:fx</code>.</td></tr>
+			<tr><td>Quota exceeded / 429</td><td>Your provider plan limit was reached, or too many requests: wait or upgrade the plan.</td></tr>
+			<tr><td>Response was cut off / timeouts</td><td>Settings &gt; Batch size: try 3 or 5.</td></tr>
+			<tr><td>SSL certificate problem</td><td>Update to the latest version: a trusted certificate list is included for servers (often Windows hosting) whose PHP has none. The error message lists what was tried.</td></tr>
+			<tr><td>Folder is not writable</td><td>Give the web server write permission on the folder shown in the message.</td></tr>
+			<tr><td>Nothing to translate</td><td>The texts are already translated or were edited by hand. Use "Refresh all automatic translations" or "Translate everything again".</td></tr>
+			<tr><td>SEO URLs not shown in the store</td><td>System &gt; Settings &gt; Server &gt; Use SEO URLs = Yes, and rename <code>.htaccess.txt</code> to <code>.htaccess</code> (Apache).</td></tr>
+		</table>
+		<p>Errors during "translate on save" never block saving: they are written to System &gt; Maintenance &gt; Error Logs.</p>
+
+		<h2 id="changelog">Changelog</h2>
+		<h3>1.1.0</h3>
+		<ul>
+			<li>New: language generator (33 languages) with translation of the store, optionally the admin, themes and extensions.</li>
+			<li>New: "Complete texts" for any language.</li>
+			<li>New providers: Microsoft Azure Translator and Google Gemini.</li>
+			<li>New: guided tour of every feature.</li>
+			<li>New: clean removal. Deleting the extension removes everything it created.</li>
+			<li>Windows hosting supported (certificate list included), PHP 8.1 - 8.5.</li>
+			<li>The key test works even when the store has only one language.</li>
+			<li>The store cache is cleared after each translation, so new texts show up at once.</li>
+		</ul>
+		<h3>1.0.0</h3>
+		<ul>
+			<li>First release: DeepL, OpenAI and Claude; products, categories, information pages, attributes, options, filters, blog; SEO URLs, hreflang, glossary, translate on save, cost estimate.</li>
+		</ul>
+
+		<h2 id="support">Support</h2>
+		<p>12 months of support and updates are included. Write to us through the marketplace page with your OpenCart version, PHP version and the error message.</p>
+		<div class="note">Try everything before buying in the live demo: <a href="https://www.ringaedor.com/aitranslator_oc4/admin/">OpenCart 4</a> or <a href="https://www.ringaedor.com/aitranslator_oc3/admin/">OpenCart 3</a>, user <b>demo</b>, password <b>demo</b>.</div>
+	</main>
+</div>
+<footer>AI Translator for OpenCart &#183; Documentation &#183; version 1.1.0</footer>
+</body>
+</html>
